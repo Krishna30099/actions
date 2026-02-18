@@ -1,0 +1,11 @@
+{% extends 'notes/base.html' %}
+{% block title %}
+Add Note
+{% endblock title %}
+{% block content %}
+    <form action="{% url 'notes:add_note' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input name="submit" type="submit" value="submit">
+    </form>
+{% endblock content %}
